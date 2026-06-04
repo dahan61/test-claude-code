@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "allow": [
+      "npm test",
+      "npm run lint",
+      "npm run build",
+      "git status",
+      "git diff",
+      "git add",
+      "git commit",
+      "npm run db:migrate",
+      "npm run db:seed"
+    ],
+    "ask": [
+      "git push",
+      "docker-compose"
+    ],
+    "deny": [
+      "curl",
+      "wget",
+      "rm -rf",
+      "Read(.env*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "\\.(ts|tsx)$",
+        "command": "npx eslint --fix $FILE"
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "git push.*main",
+        "action": "block",
+        "message": "Direct push to main branch is blocked. Use a feature branch and PR instead."
+      }
+    ]
+  }
+}
